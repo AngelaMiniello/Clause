@@ -1,26 +1,27 @@
 # Clause frontend
 
-Angular application with standalone components, Signals and Angular Router.
+React application built with Next.js App Router, TypeScript and plain CSS.
 
 ## Run
 
-- `npm install`
-- `npm run dev` — http://localhost:4200
-- `npm run build` — production output in `dist/clause/browser`
-- `npm run typecheck` — TypeScript and Angular template validation
+Requires Node.js 22.13 or newer.
 
-Requires Node.js 22.12+ within Node 22, or another version supported by Angular 21.
+- `npm install`
+- `npm run dev` - http://localhost:4200
+- `npm run typecheck` - TypeScript validation
+- `npm run build` - production output in `.next/`
+- `npm start` - serve the production build on port 4200
 
 ## Structure
 
-- `src/app/navbar.*`: responsive navigation and dropdowns.
-- `src/app/app.routes.ts`: navigation routes.
-- `src/app/page.ts`: home and temporary section placeholders.
-- `src/styles.css`: shared styles.
-- `public/clause-logo.png`: original Clause logo.
+- `app/layout.tsx` - shared navigation and page shell.
+- `app/page.tsx` - home page.
+- `app/books/[volumeId]/page.tsx` - empty book detail page with a green background.
+- `app/[section]/page.tsx` - temporary section placeholders.
+- `components/` - home sections and responsive navigation, with scoped CSS files.
+- `app/globals.css` - shared styles.
+- `public/` - existing logo, illustrations and book covers.
 
-The section routes are placeholders. Search preserves the query in the URL but is not connected to a catalog. Authentication and backend integration are pending. The navbar accepts an optional `avatarUrl` input.
+The reading status and stars on the home page are an interactive demo. Changes are not saved. Search preserves the query in the URL, but catalog integration and authentication are pending.
 
-The existing `back/` project is separate and unchanged. Angular does not automatically load Next.js `.env.local` files; configure API access explicitly when integrating the backend. Never place server secrets in browser configuration.
-
-Production hosting must serve `index.html` for application routes (SPA fallback).
+The Express/Node.js backend is in `../back/` and runs separately. API keys and database credentials belong in its server environment. Never put secrets in `NEXT_PUBLIC_` variables, which are exposed to the browser.
