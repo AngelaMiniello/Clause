@@ -1,5 +1,3 @@
-import "./Features.css";
-
 const features = [
   {
     title: "Discover",
@@ -46,10 +44,13 @@ const features = [
 
 export default function Features() {
   return (
-    <div className="features-component">
-      <section className="features" aria-labelledby="features-title">
+    <div className="block">
+      <section
+        className="bg-[#c7cd9a] [padding:0_36px_120px] relative max-[701px]:[padding:0_20px_72px]"
+        aria-labelledby="features-title"
+      >
         <svg
-          className="section-wave"
+          className="block [width:calc(100%_+_72px)] [height:clamp(40px,_6vw,_90px)] ml-[-36px] mt-[-1px] max-[701px]:[width:calc(100%_+_40px)] max-[701px]:ml-[-20px]"
           viewBox="0 0 1440 100"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -60,14 +61,22 @@ export default function Features() {
             d="M0 0H1440V49C1380 110 1300 42 1240 66C1160 103 1090 86 1040 41C950 105 835 47 780 65C685 97 565 87 480 27C405 100 300 82 250 65C160 38 130 103 0 57Z"
           />
         </svg>
-        <div className="features-inner">
-          <h2 id="features-title">What can you find in Clause?</h2>
-          <div className="feature-board">
+        <div className="max-w-[1120px] [margin:0_auto]">
+          <h2
+            className="[margin:50px_0_70px] text-center text-[#151b16] [font:700_clamp(26px,_3vw,_36px)/1.25_'Satoshi',_Arial,_sans-serif] tracking-[-1px] max-[701px]:[margin:30px_0_36px] max-[701px]:text-[28px]"
+            id="features-title"
+          >
+            What can you find in Clause?
+          </h2>
+          <div className="grid [grid-template-columns:repeat(8,_minmax(0,_1fr))] [gap:38px_22px] [padding:32px] rounded-[38px] bg-[#d9dad7] max-[1051px]:[gap:24px_16px] max-[1051px]:[padding:26px] max-[701px]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] max-[701px]:[padding:20px] max-[701px]:gap-[16px] max-[701px]:rounded-[28px] max-[391px]:[grid-template-columns:minmax(0,_1fr)] max-[391px]:[padding:16px]">
             {features.map((feature) => (
-              <article key={feature.title} className="feature-card">
-                <div className="card-heading">
+              <article
+                key={feature.title}
+                className="[grid-column:span_2] [padding:22px_20px_26px] rounded-[38px] bg-[#ed8050] text-[#fff] [&:nth-child(1)]:[grid-column:2_/_span_2] [&:nth-child(2)]:[grid-column:4_/_span_2] [&:nth-child(3)]:[grid-column:6_/_span_2] max-[1051px]:[padding:20px_16px] max-[1051px]:rounded-[28px] max-[701px]:[&:nth-child(n)]:[grid-column:auto] max-[701px]:[&:last-child]:[grid-column:1_/_-1]"
+              >
+                <div className="flex items-center gap-[10px] mb-[15px] max-[1051px]:flex-col max-[1051px]:items-start max-[391px]:flex-row max-[391px]:items-center">
                   <svg
-                    className="icon"
+                    className="[flex:0_0_36px] w-[36px] h-[36px] [padding:7px] bg-[#ffffff22] rounded-[10px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -79,12 +88,18 @@ export default function Features() {
                   >
                     <path d={feature.icon} />
                   </svg>
-                  <h3>{feature.title}</h3>
+                  <h3 className="m-0 text-[21px] font-semibold leading-[1.2] max-[701px]:text-[19px]">
+                    {feature.title}
+                  </h3>
                 </div>
                 {"detail" in feature && (
-                  <span className="detail">{feature.detail}</span>
+                  <span className="block mb-[8px] text-[14px] font-semibold">
+                    {feature.detail}
+                  </span>
                 )}
-                <p>{feature.description}</p>
+                <p className="m-0 text-[15px] leading-[1.45] max-[701px]:text-[14px]">
+                  {feature.description}
+                </p>
               </article>
             ))}
           </div>

@@ -1,6 +1,6 @@
 # Clause frontend
 
-React application built with Next.js App Router, TypeScript and plain CSS.
+React application built with Next.js App Router, TypeScript and Tailwind CSS.
 
 ## Run
 
@@ -18,8 +18,8 @@ Requires Node.js 22.13 or newer.
 - `app/page.tsx` - home page.
 - `app/books/[volumeId]/page.tsx` - empty book detail page with a green background.
 - `app/[section]/page.tsx` - temporary section placeholders.
-- `components/` - home sections and responsive navigation, with scoped CSS files.
-- `app/globals.css` - shared styles.
+- `components/` - home sections and responsive navigation, styled through Tailwind classes and inline styles in JSX.
+- `app/globals.css` - Tailwind imports, base styles and the carousel keyframes.
 - `public/` - existing logo, illustrations and book covers.
 
 The reading status and stars on the home page are an interactive demo. Changes are not saved. Search preserves the query in the URL, but catalog integration and authentication are pending.

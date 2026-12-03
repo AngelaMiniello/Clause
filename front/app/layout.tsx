@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <div className="app-shell">
+        <div className="min-h-screen has-[.book-detail]:bg-[#c7cd94]">
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}

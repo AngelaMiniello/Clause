@@ -40,8 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /dist/
-/.angular/
-/out-tsc/
 
 AGENTS.md
 CLAUDE.md
